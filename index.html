@@ -585,116 +585,116 @@
     }
   ]
 }
-</script>
-        function updateCalcFields() {
-            const type = document.getElementById('serviceType').value;
-            document.getElementById('hoursGroup').style.display = (type === 'city') ? 'flex' : 'none';
-            document.getElementById('distanceGroup').style.display = (type === 'intercity') ? 'flex' : 'none';
-            document.getElementById('shiftsGroup').style.display = (type === 'staff') ? 'flex' : 'none';
-            calculatePrice();
-        }
-
-        function calculatePrice() {
-            const type = document.getElementById('serviceType').value;
-            const coef = parseFloat(document.getElementById('busClass').value);
-            const waitHours = parseFloat(document.getElementById('waitHours').value) || 0;
-            let total = 0;
-            let details = '';
-
-            if (type === 'city') {
-                const hours = Math.max(3, parseFloat(document.getElementById('hours').value) || 3);
-                const rate = 1200 * coef;
-                total = (hours + 1) * rate + (waitHours * 800);
-                details = `Включено: ${hours} ч работы + 1 ч подачи по г. Рязань (${Math.round(rate)} ₽/ч)`;
-            } else if (type === 'intercity') {
-                const dist = Math.max(20, parseFloat(document.getElementById('distance').value) || 20);
-                const ratePerKm = 50 * coef;
-                total = (dist * 2 * ratePerKm) + (waitHours * 800);
-                details = `Маршрут туда-обратно: ${dist * 2} км по тарифу ${Math.round(ratePerKm)} ₽/км`;
-            } else if (type === 'staff') {
-                const shifts = Math.max(1, parseFloat(document.getElementById('shifts').value) || 1);
-                const ratePerShift = 2500 * coef;
-                total = shifts * ratePerShift + (waitHours * 800);
-                details = `${shifts} рейсов (смен) по корпоративному тарифу ${Math.round(ratePerShift)} ₽/рейс`;
-            }
-
-            document.getElementById('totalPrice').innerText = Math.round(total).toLocaleString('ru-RU') + ' ₽';
-            document.getElementById('priceDetails').innerText = details;
-        }
-
-        function fillOrderComment() {
-            const sum = document.getElementById('totalPrice').innerText;
-            const det = document.getElementById('priceDetails').innerText;
-            document.getElementById('orderComment').value = `Расчет с сайта: ${sum} (${det})`;
-        }
-
-        function openPolicyModal() {
-            document.getElementById('policyModal').classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closePolicyModal() {
-            document.getElementById('policyModal').classList.remove('active');
-            document.body.style.overflow = '';
-        }
-
-        function closePolicyOutside(e) {
-            if (e.target.id === 'policyModal') {
-                closePolicyModal();
-            }
-        }
-
-        async function submitForm(e) {
-            e.preventDefault();
-            const btn = document.getElementById('submitBtn');
-            const status = document.getElementById('formStatus');
-            const name = document.getElementById('clientName').value;
-            const phone = document.getElementById('clientPhone').value;
-            const comment = document.getElementById('orderComment').value;
-
-            btn.disabled = true;
-            btn.innerText = 'Отправка...';
-            status.style.display = 'none';
-
-            try {
-                const response = await fetch('https://formsubmit.co/ajax/vadim2234@yandex.ru', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        _subject: 'Новая заявка на перевозку — АвтоВиД',
-                        'Имя / Организация': name,
-                        'Телефон': phone,
-                        'Маршрут и детали': comment || 'Не указано'
-                    })
-                });
-
-                if (response.ok) {
-                    status.style.display = 'block';
-                    status.style.background = '#dcfce7';
-                    status.style.color = '#166534';
-                    status.innerText = 'Спасибо! Ваша заявка отправлена. Мы свяжемся с вами в ближайшее время.';
-                    document.getElementById('orderForm').reset();
-                } else {
-                    throw new Error('Ошибка отправки');
-                }
-            } catch (err) {
-                status.style.display = 'block';
-                status.style.background = '#fef9c3';
-                status.style.color = '#854d0e';
-                status.innerText = 'Заявка подготовлена. Если письмо не ушло автоматически, позвоните нам: +7 (961) 010-20-27';
-                const subject = encodeURIComponent('Заявка на перевозку с сайта АвтоВиД');
-                const body = encodeURIComponent(`Имя/Компания: ${name}\nТелефон: ${phone}\nДетали: ${comment}`);
-                window.location.href = `mailto:vadim2234@yandex.ru?subject=${subject}&body=${body}`;
-            } finally {
-                btn.disabled = false;
-                btn.innerText = 'Отправить заявку';
-            }
-        }
-
+<script>
+    function updateCalcFields() {
+        const type = document.getElementById('serviceType').value;
+        document.getElementById('hoursGroup').style.display = (type === 'city') ? 'flex' : 'none';
+        document.getElementById('distanceGroup').style.display = (type === 'intercity') ? 'flex' : 'none';
+        document.getElementById('shiftsGroup').style.display = (type === 'staff') ? 'flex' : 'none';
         calculatePrice();
-    </script>
+    }
+
+    function calculatePrice() {
+        const type = document.getElementById('serviceType').value;
+        const coef = parseFloat(document.getElementById('busClass').value) || 1;
+        const waitHours = parseFloat(document.getElementById('waitHours').value) || 0;
+        let total = 0;
+        let details = '';
+
+        if (type === 'city') {
+            const hours = Math.max(3, parseFloat(document.getElementById('hours').value) || 3);
+            const rate = 1200 * coef;
+            total = (hours + 1) * rate + (waitHours * 800);
+            details = `Включено: ${hours} ч работы + 1 ч подачи по г. Рязань (${Math.round(rate)} ₽/ч)`;
+        } else if (type === 'intercity') {
+            const dist = Math.max(20, parseFloat(document.getElementById('distance').value) || 20);
+            const ratePerKm = 50 * coef;
+            total = (dist * 2 * ratePerKm) + (waitHours * 800);
+            details = `Маршрут туда-обратно: ${dist * 2} км по тарифу ${Math.round(ratePerKm)} ₽/км`;
+        } else if (type === 'staff') {
+            const shifts = Math.max(1, parseFloat(document.getElementById('shifts').value) || 1);
+            const ratePerShift = 2500 * coef;
+            total = shifts * ratePerShift + (waitHours * 800);
+            details = `${shifts} рейсов (смен) по корпоративному тарифу ${Math.round(ratePerShift)} ₽/рейс`;
+        }
+
+        document.getElementById('totalPrice').innerText = Math.round(total).toLocaleString('ru-RU') + ' ₽';
+        document.getElementById('priceDetails').innerText = details;
+    }
+
+    function fillOrderComment() {
+        const sum = document.getElementById('totalPrice').innerText;
+        const det = document.getElementById('priceDetails').innerText;
+        document.getElementById('orderComment').value = `Расчет с сайта: ${sum} (${det})`;
+    }
+
+    function openPolicyModal() {
+        document.getElementById('policyModal').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closePolicyModal() {
+        document.getElementById('policyModal').classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    function closePolicyOutside(e) {
+        if (e.target.id === 'policyModal') {
+            closePolicyModal();
+        }
+    }
+
+    async function submitForm(e) {
+        e.preventDefault();
+        const btn = document.getElementById('submitBtn');
+        const status = document.getElementById('formStatus');
+        const name = document.getElementById('clientName').value;
+        const phone = document.getElementById('clientPhone').value;
+        const comment = document.getElementById('orderComment').value;
+
+        btn.disabled = true;
+        btn.innerText = 'Отправка...';
+        status.style.display = 'none';
+
+        try {
+            const response = await fetch('https://formsubmit.co/ajax/vadim2234@yandex.ru', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    _subject: 'Новая заявка на перевозку — АвтоВиД',
+                    'Имя / Организация': name,
+                    'Телефон': phone,
+                    'Маршрут и детали': comment || 'Не указано'
+                })
+            });
+
+            if (response.ok) {
+                status.style.display = 'block';
+                status.style.background = '#dcfce7';
+                status.style.color = '#166534';
+                status.innerText = 'Спасибо! Ваша заявка отправлена. Мы свяжемся с вами в ближайшее время.';
+                document.getElementById('orderForm').reset();
+            } else {
+                throw new Error('Ошибка отправки');
+            }
+        } catch (err) {
+            status.style.display = 'block';
+            status.style.background = '#fef9c3';
+            status.style.color = '#854d0e';
+            status.innerText = 'Заявка подготовлена. Если письмо не ушло автоматически, позвоните нам: +7 (961) 010-20-27';
+            const subject = encodeURIComponent('Заявка на перевозку с сайта АвтоВиД');
+            const body = encodeURIComponent(`Имя/Компания: ${name}\nТелефон: ${phone}\nДетали: ${comment}`);
+            window.location.href = `mailto:vadim2234@yandex.ru?subject=${subject}&body=${body}`;
+        } finally {
+            btn.disabled = false;
+            btn.innerText = 'Отправить заявку';
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', calculatePrice);
+</script>
 </body>
 </html>
