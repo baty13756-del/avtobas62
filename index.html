@@ -537,6 +537,165 @@
     </div>
 
     <script>
+        <section class="avtovid-faq" id="faq">
+  <div class="avtovid-faq__container">
+    <h2 class="avtovid-faq__title">Частые вопросы о заказе транспорта</h2>
+    <p class="avtovid-faq__subtitle">Отвечаем на популярные вопросы по аренде микроавтобусов и развозке персонала.</p>
+
+    <div class="avtovid-faq__list">
+      <details class="avtovid-faq__item" open>
+        <summary class="avtovid-faq__question">Как рассчитывается минимальный заказ по городу?</summary>
+        <div class="avtovid-faq__answer">
+          <p>Минимальная аренда по Рязани составляет 3 часа работы плюс 1 час подачи машины по тарифу от 1 200 рублей в час.</p>
+        </div>
+      </details>
+
+      <details class="avtovid-faq__item">
+        <summary class="avtovid-faq__question">Работаете ли вы с юридическими лицами по договору?</summary>
+        <div class="avtovid-faq__answer">
+          <p>Да, мы заключаем официальный договор на регулярную доставку персонала или разовые поездки и принимаем безналичную оплату.</p>
+        </div>
+      </details>
+
+      <details class="avtovid-faq__item">
+        <summary class="avtovid-faq__question">Что произойдет, если микроавтобус сломается перед выездом?</summary>
+        <div class="avtovid-faq__answer">
+          <p>У нас собственный автопарк с резервными машинами (Ford, Peugeot, Citroën, Газель), поэтому при любой неисправности мы оперативно подадим замену без срыва графика.</p>
+        </div>
+      </details>
+
+      <details class="avtovid-faq__item">
+        <summary class="avtovid-faq__question">Выполняете ли вы трансферы в Москву и другие регионы?</summary>
+        <div class="avtovid-faq__answer">
+          <p>Да, возим пассажиров из Рязани в столичные аэропорты и соседние области. Стоимость межгорода рассчитывается от 50 рублей за километр.</p>
+        </div>
+      </details>
+
+      <details class="avtovid-faq__item">
+        <summary class="avtovid-faq__question">На сколько мест рассчитаны ваши машины?</summary>
+        <div class="avtovid-faq__answer">
+          <p>В парке есть стандартные микроавтобусы на 15–17 мест и увеличенные модели на 18–20 посадочных мест с багажным отделением, отопителем и кондиционером.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<style>
+  .avtovid-faq {
+    padding: 48px 16px;
+    font-family: inherit;
+    color: #1f2937;
+  }
+  .avtovid-faq__container {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .avtovid-faq__title {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    text-align: center;
+  }
+  .avtovid-faq__subtitle {
+    font-size: 16px;
+    color: #6b7280;
+    margin: 0 0 32px;
+    text-align: center;
+  }
+  .avtovid-faq__list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .avtovid-faq__item {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #ffffff;
+    overflow: hidden;
+  }
+  .avtovid-faq__question {
+    padding: 18px 20px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .avtovid-faq__question::-webkit-details-marker {
+    display: none;
+  }
+  .avtovid-faq__question::after {
+    content: "+";
+    font-size: 22px;
+    font-weight: 400;
+    color: #2563eb;
+    margin-left: 12px;
+  }
+  .avtovid-faq__item[open] .avtovid-faq__question::after {
+    content: "−";
+  }
+  .avtovid-faq__answer {
+    padding: 0 20px 18px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #4b5563;
+  }
+  .avtovid-faq__answer p {
+    margin: 0;
+  }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Как рассчитывается минимальный заказ по городу?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Минимальная аренда по Рязани составляет 3 часа работы плюс 1 час подачи машины по тарифу от 1 200 рублей в час."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Работаете ли вы с юридическими лицами по договору?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Да, мы заключаем официальный договор на регулярную доставку персонала или разовые поездки и принимаем безналичную оплату."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Что произойдет, если микроавтобус сломается перед выездом?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "У нас собственный автопарк с резервными машинами (Ford, Peugeot, Citroën, Газель), поэтому при любой неисправности мы оперативно подадим замену без срыва графика."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Выполняете ли вы трансферы в Москву и другие регионы?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Да, возим пассажиров из Рязани в столичные аэропорты и соседние области. Стоимость межгорода рассчитывается от 50 рублей за километр."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "На сколько мест рассчитаны ваши машины?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "В парке есть стандартные микроавтобусы на 15–17 мест и увеличенные модели на 18–20 посадочных мест с багажным отделением, отопителем и кондиционером."
+      }
+    }
+  ]
+}
+</script>
         function updateCalcFields() {
             const type = document.getElementById('serviceType').value;
             document.getElementById('hoursGroup').style.display = (type === 'city') ? 'flex' : 'none';
