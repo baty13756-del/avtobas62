@@ -3,22 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>АвтоВиД — Заказ микроавтобусов и развозка персонала в Рязани</title>
+    <meta name="description" content="Аренда микроавтобусов с водителем от 1 200 ₽/ч и развозка сотрудников в Рязани и области. Собственный автопарк 15–20 мест. Тел: +7 (961) 010-20-27.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://avtovid.pro">
 
-     <!-- Заголовок страницы во вкладке браузера -->
-    <title>avtovid.pro</title>
-    
-    <!-- Основная векторная иконка (ваш новый файл) -->
+    <!-- Иконки сайта -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    
-    <!-- Запасная иконка для старых браузеров (если есть файл favicon.ico) -->
     <link rel="icon" href="/favicon.ico" sizes="any">
-    
-    <!-- Иконка для устройств Apple при добавлении на экран «Домой» (если есть файл 180x180) -->
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    
-    <!-- Подключение ваших стилей (если используете внешний CSS-файл) -->
-    <link rel="stylesheet" href="/style.css">
 
+    <!-- Стили (удалите строку ниже, если стили прописаны внутри файла в теге <style>) -->
+    <link rel="stylesheet" href="/style.css">
     <title>АвтоВиД — Заказ микроавтобусов и доставка сотрудников в Рязани и области</title>
     <meta name="description" content="Пассажирские перевозки на собственных микроавтобусах Ford Transit, Peugeot Boxer, Citroën Jumper и Газель NEXT в Рязани и по межгороду от компании АвтоВиД. Доставка сотрудников на работу, аренда с водителем. Расчет цены онлайн. Тел: +7 (961) 010-20-27.">
     <meta name="keywords" content="заказ микроавтобуса Рязань, доставка сотрудников на работу Рязань, аренда микроавтобуса с водителем Рязань, пассажирские перевозки Рязань межгород, АвтоВиД Рязань, развозка персонала">
@@ -130,21 +126,89 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "name": "АвтоВиД",
-      "description": "Автобусные перевозки по заказу и доставка сотрудников на работу в Рязани и ближайших городах",
-      "telephone": "+79610102027",
-      "email": "avtovid62@yandex.ru",
-      "address": {
-        "@type": "PostalAddress",
-        "postalCode": "390046",
-        "addressLocality": "Рязань",
-        "streetAddress": Южный переулок, д. 8",
-        "addressCountry": "RU"
-      },
-      "areaServed": ["Рязань", "Рязанская область", "Москва", "Коломна", "Луховицы", "Тула", "Владимир"],
-      "priceRange": "₽₽"
+      "@graph": [
+        {
+          "@type": "LocalBusiness",
+          "@id": "https://avtovid.pro",
+          "name": "АвтоВиД",
+          "url": "https://avtovid.pro/",
+          "logo": "https://avtovid.pro",
+          "image": "https://avtovid.pro",
+          "telephone": "+7-961-010-20-27",
+          "email": "avtovid62@yandex.ru",
+          "priceRange": "от 1200 RUB",
+          "description": "Аренда микроавтобусов с водителем и регулярная развозка персонала по Рязани, области и соседним регионам.",
+          "address": {
+            "@type": "PostalAddress",
+            "postalCode": "390011",
+            "addressLocality": "Рязань",
+            "streetAddress": "Южный переулок, д. 8",
+            "addressCountry": "RU"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 54.6067,
+            "longitude": 39.7764
+          },
+          "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
+            ],
+            "opens": "00:00",
+            "closes": "23:59"
+          },
+          "areaServed": [
+            { "@type": "City", "name": "Рязань" },
+            { "@type": "AdministrativeArea", "name": "Рязанская область" },
+            { "@type": "City", "name": "Москва" },
+            { "@type": "City", "name": "Коломна" },
+            { "@type": "City", "name": "Луховицы" },
+            { "@type": "City", "name": "Тула" },
+            { "@type": "City", "name": "Владимир" },
+            { "@type": "City", "name": "Тамбов" }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Сколько стоит аренда микроавтобуса с водителем в Рязани?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Почасовой заказ по городу начинается от 1 200 рублей в час (минимально 3 часа + 1 час подачи). Доставка сотрудников обходится от 2 400 рублей за рейс, а междугородние поездки рассчитываются по тарифу от 50 рублей за километр."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Какие микроавтобусы есть в автопарке и на сколько мест?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Компания использует собственный транспорт вместимостью от 15 до 20 пассажирских мест — модели Ford Transit, Peugeot Boxer, Citroën Jumper и Газель NEXT."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Можно ли оплатить услуги по безналичному расчету с договором?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Да, перевозчик работает напрямую без посредников, заключает официальные договоры с организациями и принимает оплату по безналичному расчету."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "В какие города выполняются междугородние трансферы?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Помимо Рязани и области, организуются поездки в Москву (включая аэропорты), Коломну, Луховицы, Тулу, Владимир и Тамбов."
+              }
+            }
+          ]
+        }
+      ]
     }
+    </script>
     </script>
 
     <style>
